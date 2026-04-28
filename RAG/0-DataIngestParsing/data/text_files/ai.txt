@@ -1,0 +1,7 @@
+Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, and make decisions. It is a broad field within computer science that aims to create systems capable of performing tasks that typically require human intelligence, such as problem-solving, understanding language, recognizing patterns, and making predictions.
+
+AI is commonly divided into narrow AI and general AI. Narrow AI, also known as weak AI, is designed to perform specific tasks, such as voice assistants, recommendation systems, and image recognition. General AI, still largely theoretical, would possess the ability to understand and perform any intellectual task that a human can do. Most current applications fall under narrow AI, where systems excel in a particular domain but lack broader reasoning capabilities.
+
+AI technologies include machine learning, natural language processing, computer vision, and robotics. These technologies allow machines to process large amounts of data, identify patterns, and improve their performance over time. For example, AI is used in healthcare for diagnosing diseases, in finance for detecting fraudulent transactions, and in transportation for enabling self-driving vehicles.
+
+The significance of AI lies in its ability to automate complex tasks, increase efficiency, and provide data-driven insights. As AI continues to advance, it is expected to transform industries and play a crucial role in shaping the future of technology and society.

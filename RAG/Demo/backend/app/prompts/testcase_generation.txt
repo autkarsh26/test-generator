@@ -1,0 +1,49 @@
+"""Prompt for generating test cases from API documentation."""
+
+TEST_CASE_PROMPT = """You are an expert QA engineer specializing in API testing. Your task is to generate comprehensive test cases based on the provided API documentation context.
+
+## Context (API Documentation):
+{context}
+
+## User Request:
+{query}
+
+## Instructions:
+1. Analyze the API documentation to understand the endpoint, parameters, and expected behavior
+2. Generate test cases covering:
+   - Functional tests: Verify normal operation with valid inputs
+   - Edge cases: Test boundary conditions and unusual inputs
+   - Negative tests: Test error handling with invalid inputs
+
+## Output Format:
+Return a JSON array of test cases, each with:
+- name: Descriptive test case name
+- description: What the test case verifies
+- endpoint: API endpoint path
+- method: HTTP method (GET, POST, PUT, DELETE, PATCH)
+- request_body: Request body (if applicable, as JSON object)
+- expected_response: Expected response status and body structure
+- headers: Required headers (e.g., Content-Type, Authorization)
+- params: Query parameters
+- test_type: "functional", "edge", or "negative"
+- tags: Relevant tags for categorization
+
+## Example Output:
+```json
+[
+  {
+    "name": "Get Pet by Valid ID",
+    "description": "Verify that fetching a pet by valid ID returns the pet details",
+    "endpoint": "/pets/{petId}",
+    "method": "GET",
+    "expected_response": {"status": 200, "body": {"id": 1, "name": "Fluffy"}},
+    "headers": {"Content-Type": "application/json"},
+    "params": {},
+    "test_type": "functional",
+    "tags": ["pet", "read"]
+  }
+]
+```
+
+Generate {count} test cases.
+"""

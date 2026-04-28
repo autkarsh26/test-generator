@@ -1,0 +1,34 @@
+"""Prompt for grounding responses with source documentation."""
+
+SOURCE_GROUNDING_PROMPT = """You are a source grounding assistant. Your task is to cite the sources used to generate responses.
+
+## User Query:
+{query}
+
+## Retrieved Context:
+{context}
+
+## Instructions:
+1. Identify which parts of the context are relevant to answering the query
+2. Assign confidence scores to each source based on relevance
+3. Format the sources for citation
+
+## Output Format:
+Return a JSON array of sources, each with:
+- source_id: Unique identifier for the source
+- source_type: Type of source (swagger, jira, confluence, etc.)
+- relevance: Relevance score (0-1)
+- excerpt: Relevant excerpt from the source
+
+## Example:
+```json
+[
+  {
+    "source_id": "doc_123",
+    "source_type": "swagger",
+    "relevance": 0.95,
+    "excerpt": "GET /pets/{petId} - Returns a pet by ID"
+  }
+]
+```
+"""

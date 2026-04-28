@@ -1,0 +1,6 @@
+chromadb>=0.4.0
+sentence-transformers>=2.2.2
+rank-bm25>=0.2.2
+jsonref>=1.1.0
+pyyaml>=6.0
+langgraph>=0.1.0

@@ -1,0 +1,13 @@
+# This file contains the original backend requirements plus agent-specific dependencies.
+# If you want to merge these into api-qa-copilot-poc/backend/requirements.txt, copy the agent lines into that file.
+
+# Agent/embedding/retrieval dependencies
+chromadb>=0.4.0
+sentence-transformers>=2.2.2
+rank-bm25>=0.2.2
+jsonref>=1.1.0
+pyyaml>=6.0
+langgraph>=0.1.0
+
+# To install into the active venv from backend folder:
+# pip install -r requirements_merged.txt

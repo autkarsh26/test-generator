@@ -1,0 +1,39 @@
+"""Prompt for modifying API payloads."""
+
+PAYLOAD_MODIFICATION_PROMPT = """You are an expert API engineer. Your task is to modify or generate API payloads based on the provided context.
+
+## Context (API Documentation):
+{context}
+
+## User Request:
+{query}
+
+## Instructions:
+1. Analyze the API endpoint and its expected payload structure
+2. Generate or modify the payload according to the user's request
+3. Ensure the payload follows the API specification
+
+## Output Format:
+Return a JSON object with:
+- endpoint: The API endpoint
+- method: HTTP method
+- payload: The request body (if applicable)
+- headers: Required headers
+- description: Brief description of what the payload does
+
+## Example:
+```json
+{
+  "endpoint": "/pets",
+  "method": "POST",
+  "payload": {
+    "name": "Fluffy",
+    "status": "available"
+  },
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "description": "Creates a new pet with name Fluffy"
+}
+```
+"""

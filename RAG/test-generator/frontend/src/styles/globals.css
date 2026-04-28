@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #3366ff;
+  --brand-light: #598dff;
+  --cyan: #00d4ff;
+  --green: #00e87a;
+  --surface-900: #0a0b0f;
+  --surface-800: #0f1117;
+  --surface-700: #181c27;
+  --surface-600: #1e2333;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--surface-900);
+  color: #e8eaf2;
+  font-family: 'Sora', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2e3650; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3366ff; }
+
+/* Selection */
+::selection { background: rgba(51, 102, 255, 0.3); color: #fff; }
+
+/* Noise texture overlay */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Glow effects */
+.glow-brand { box-shadow: 0 0 20px rgba(51, 102, 255, 0.3); }
+.glow-cyan { box-shadow: 0 0 20px rgba(0, 212, 255, 0.25); }
+
+/* Glass card */
+.glass {
+  background: rgba(24, 28, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Message fade-up */
+@keyframes msgAppear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg-appear { animation: msgAppear 0.35s ease forwards; }
+
+/* Typing dots */
+@keyframes dot-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+.dot-1 { animation: dot-bounce 1.2s ease infinite; }
+.dot-2 { animation: dot-bounce 1.2s ease infinite 0.2s; }
+.dot-3 { animation: dot-bounce 1.2s ease infinite 0.4s; }
+
+/* Gradient text */
+.grad-text {
+  background: linear-gradient(135deg, #3366ff, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Code block */
+.code-block { font-family: 'JetBrains Mono', monospace; }
+
+/* Shimmer loading */
+.shimmer {
+  background: linear-gradient(90deg, #1e2333 25%, #252b3d 50%, #1e2333 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* Input focus ring */
+.input-focus:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(51, 102, 255, 0.4);
+}
+
+/* Test case card */
+.tc-positive { border-left-color: #00e87a; }
+.tc-negative { border-left-color: #ff4d6d; }
+.tc-edge { border-left-color: #ffb347; }
+.tc-security { border-left-color: #b24bff; }
+.tc-contract { border-left-color: #00d4ff; }
+.tc-performance { border-left-color: #3366ff; }
+
+/* Agent trace badge */
+.agent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+}

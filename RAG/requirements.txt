@@ -1,0 +1,20 @@
+# LangGraph and Core
+langgraph
+langchain-core
+langchain-groq
+langchain-openai
+
+# Vector Store & Embeddings
+chromadb
+faiss-cpu
+tiktoken
+sentence-transformers
+
+# Data Processing
+pypdf
+python-dotenv
+
+# Utilities
+httpx
+pydantic
+pydantic-settings
